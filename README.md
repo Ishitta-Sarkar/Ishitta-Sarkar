@@ -22,7 +22,11 @@ Evidence-tagged network of diseases, genes, proteins, pathways and drugs, with e
 
 ### [TNBC transcriptomic biomarker analysis](https://github.com/Ishitta-Sarkar/ai-biomarker-discovery)
 
-Differential expression between triple-negative and other breast tumours in GSE76275, with an elastic-net classifier tested on the independent TCGA-BRCA cohort.
+Differential expression between triple-negative and other breast tumours in GSE76275 (198 TNBC, 67 non-TNBC), with an elastic-net classifier tested on 721 independent TCGA-BRCA tumours. The ranking transfers (external ROC AUC 0.942); the fixed probability cut-off does not, and internal GSE76275 scores are reported as batch-confounded.
+
+### [COX-2 celecoxib redocking](https://github.com/Ishitta-Sarkar/cox2-celecoxib-redocking)
+
+Celecoxib redocked into human COX-2 (PDB 3LN1) with AutoDock Vina, reproducing the crystallographic pose to 0.509 Å heavy-atom RMSD. A six-ligand panel docked against COX-1 and COX-2 separates the coxibs from non-selective NSAIDs; the finer experimental ordering is not reproduced. One command reruns the workflow.
 
 ### [Parkinson's voice biomarker ML](https://github.com/Ishitta-Sarkar/parkinsons-voice-biomarker-ml)
 
@@ -30,7 +34,17 @@ Classification of Parkinson's disease from biomedical voice measurements in the 
 
 ### [COVID-19 Mpro phytochemical docking](https://github.com/Ishitta-Sarkar/covid-mpro-phytochemical-docking)
 
-Docking of five plant-derived compounds against SARS-CoV-2 main protease. Pose recovery is checked on the non-covalent complex PDB 6W63; PDB 6LU7 is kept as a covalent-complex negative control. Scores are AutoDock Vina values from a scripted run, not measured affinities.
+Docking of five plant-derived compounds against SARS-CoV-2 main protease. Pose recovery is checked on the non-covalent complex PDB 6W63; PDB 6LU7 is kept as a covalent-complex negative control. The X77 redock reaches 0.915 Å heavy-atom RMSD. Scores are AutoDock Vina values from a scripted run, not measured affinities.
+
+### More repositories
+
+- [Bioprocess yield modelling](https://github.com/Ishitta-Sarkar/bioprocess-yield-optimization-ml): cross-validation on a published 29-run Box–Behnken fermentation design
+- [Nanotoxicity nano-QSAR reanalysis](https://github.com/Ishitta-Sarkar/nanotoxicity-predictor): leave-one-out fits on two published metal-oxide tables
+- [Drug-likeness screening](https://github.com/Ishitta-Sarkar/computational-drug-discovery-platform): Lipinski, Veber and QED filters on PubChem structures
+- [Disease–gene explorer](https://github.com/Ishitta-Sarkar/disease-gene-explorer): Open Targets gene–disease associations
+- [Bioinformatics core toolkit](https://github.com/Ishitta-Sarkar/bioinformatics-core-toolkit): DNA sequence utilities checked against Biopython
+
+Each repository states its question, data sources and limitations, and includes its results tables, tests, continuous integration and a `CITATION.cff`.
 
 ## Education
 
@@ -56,6 +70,6 @@ The full list is on [ORCID](https://orcid.org/0009-0008-1028-6010).
 
 **Programming and data analysis.** Python, pandas, NumPy, scikit-learn, Matplotlib, Jupyter.
 
-**Bioinformatics.** Biological networks (NetworkX, PyVis); molecular docking (AutoDock Vina); molecular dynamics simulation (GROMACS); structure visualisation (PyMOL).
+**Bioinformatics.** Differential expression and GEO/TCGA data handling; cheminformatics (RDKit); biological networks (NetworkX, PyVis); molecular docking (AutoDock Vina); molecular dynamics simulation (GROMACS); structure visualisation (PyMOL).
 
-**Research software.** Git, Streamlit.
+**Research software.** Git and GitHub, continuous integration, pytest, Streamlit.
