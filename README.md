@@ -24,9 +24,21 @@ Evidence-tagged network of diseases, genes, proteins, pathways and drugs, with e
 
 Differential expression between triple-negative and other breast tumours in GSE76275 (198 TNBC, 67 non-TNBC), with an elastic-net classifier tested on 721 independent TCGA-BRCA tumours. The ranking transfers (external ROC AUC 0.942); the fixed probability cut-off does not, and internal GSE76275 scores are reported as batch-confounded.
 
-### [COX-2 celecoxib redocking](https://github.com/Ishitta-Sarkar/cox2-celecoxib-redocking)
+### Cyclooxygenase structural studies
 
-Celecoxib redocked into human COX-2 (PDB 3LN1) with AutoDock Vina, reproducing the crystallographic pose to 0.509 Å heavy-atom RMSD. A six-ligand panel docked against COX-1 and COX-2 separates the coxibs from non-selective NSAIDs; the finer experimental ordering is not reproduced. One command reruns the workflow.
+Three connected repositories: redock a known inhibitor, test whether docking scores can discriminate the two isoforms, then test the pose under molecular dynamics.
+
+#### [COX-2 celecoxib redocking](https://github.com/Ishitta-Sarkar/cox2-celecoxib-redocking)
+
+Celecoxib redocked into murine COX-2 (PDB 3LN1) with AutoDock Vina, reproducing the crystallographic pose to 0.509 Å heavy-atom RMSD. A six-ligand panel docked against COX-1 and COX-2 separates the coxibs from non-selective NSAIDs; the finer experimental ordering is not reproduced. One command reruns the workflow.
+
+#### [COX-1 versus COX-2 selectivity cross-docking](https://github.com/Ishitta-Sarkar/cox-selectivity-crossdocking)
+
+Nine NSAIDs docked with AutoDock Vina into 14 crystal structures (five ovine COX-1 and nine COX-2, murine and human): 126 receptor–ligand pairs. Redocking controls recovered the crystal pose to within 2 Å in 11 of 14 structures (median RMSD 1.22 Å). Mean ΔVina favoured COX-2 for celecoxib (−2.94 kcal/mol), rofecoxib (−1.08) and indomethacin (−0.81). Against the COX-2/COX-1 selectivity ratios of Warner et al. (1999) the rank correlation is Spearman ρ = +0.23 (p = 0.55, n = 9), which is not distinguishable from no agreement. Receptor structure choice is a larger effect than the ligand: celecoxib scores range from −5.3 to −10.7 kcal/mol across the five COX-1 structures. Docking scores alone do not reproduce experimental selectivity.
+
+#### [Molecular dynamics of the COX-2 / celecoxib complex](https://github.com/Ishitta-Sarkar/gromacs-cox2-md)
+
+All-atom GROMACS 2026.3 simulation of the 3LN1 chain A complex with the redocked celecoxib pose. AMBER99SB-ILDN and TIP3P, with ligand parameters from GAFF2 and AM1-BCC charges. The system has 68,765 atoms and 19,914 waters, and was taken through minimisation, 100 ps NVT, 200 ps NPT and 0.3 ns of unrestrained production at a 2 fs step. Backbone RMSD mean 1.00 Å; ligand RMSD to the crystal pose mean 0.86 Å; radius of gyration 24.37 ± 0.09 Å; 1.90 hydrogen bonds per frame, with the Arg499–sulfonamide contact present in 67.7% of frames; 17 of 20 crystal contact-shell residues retained in at least half of the frames. The 0.3 ns run is short and not converged; it shows pose stability on that timescale, not sampling. The scripts are written to run longer on a GPU.
 
 ### [Parkinson's voice biomarker ML](https://github.com/Ishitta-Sarkar/parkinsons-voice-biomarker-ml)
 
