@@ -26,7 +26,7 @@ Differential expression between triple-negative and other breast tumours in GSE7
 
 ### Cyclooxygenase structural studies
 
-Three connected repositories: redock a known inhibitor, test whether docking scores can discriminate the two isoforms, then test the pose under molecular dynamics.
+Connected repositories: redock a known inhibitor, test whether docking scores can discriminate the two isoforms, test the pose under molecular dynamics, and compare how the ligand parameters for that simulation can be obtained.
 
 #### [COX-2 celecoxib redocking](https://github.com/Ishitta-Sarkar/cox2-celecoxib-redocking)
 
@@ -39,6 +39,10 @@ Nine NSAIDs docked with AutoDock Vina into 14 crystal structures (five ovine COX
 #### [Molecular dynamics of the COX-2 / celecoxib complex](https://github.com/Ishitta-Sarkar/gromacs-cox2-md)
 
 All-atom GROMACS 2026.3 simulation of the 3LN1 chain A complex with the redocked celecoxib pose. AMBER99SB-ILDN and TIP3P, with ligand parameters from GAFF2 and AM1-BCC charges. The system has 68,765 atoms and 19,914 waters, and was taken through minimisation, 100 ps NVT, 200 ps NPT and 0.3 ns of unrestrained production at a 2 fs step. Backbone RMSD mean 1.00 Å; ligand RMSD to the crystal pose mean 0.86 Å; radius of gyration 24.37 ± 0.09 Å; 1.90 hydrogen bonds per frame, with the Arg499–sulfonamide contact present in 67.7% of frames; 17 of 20 crystal contact-shell residues retained in at least half of the frames. The 0.3 ns run is short and not converged; it shows pose stability on that timescale, not sampling. The scripts are written to run longer on a GPU.
+
+#### [Ligand parameterisation for molecular dynamics](https://github.com/Ishitta-Sarkar/ligand-parameterisation)
+
+Five drug molecules (celecoxib, ibuprofen, indomethacin, aspirin and caffeine), eight species in all because the three carboxylic acids are treated both neutral and as the carboxylate, were parameterised for GROMACS by two licence-free routes: GAFF2 with AM1-BCC charges, and OpenFF Sage 2.2.1 with AM1-BCC charges. The two routes agree on charges to within 0.013 e per atom; MMFF94 charges differ from AM1-BCC by 0.065 to 0.153 e RMSD per molecule. All 17 topologies were minimised, checked against GFN2-xTB geometries and run for 500 ps in vacuum, and the 16 GAFF2 and Sage topologies were also run for 500 ps in TIP3P water with no LINCS warnings. One archived SwissParam result, for neutral aspirin, is analysed: its ester angle target is 95.3° against 121.29° in GAFF2. Other SwissParam molecules and CGenFF are documented as procedures, not run. The README tables are rebuilt from the results files by the test suite.
 
 ### [Parkinson's voice biomarker ML](https://github.com/Ishitta-Sarkar/parkinsons-voice-biomarker-ml)
 
