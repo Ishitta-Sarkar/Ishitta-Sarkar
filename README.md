@@ -16,6 +16,10 @@ I work on computational methods in disease biology and molecular modelling, with
 
 ## Selected work
 
+### [Single-cell RNA-seq pseudobulk DE benchmark](https://github.com/Ishitta-Sarkar/scrna-pseudobulk-de-benchmark)
+
+Reproducible benchmark comparing cell-level differential expression tests against donor-level pseudobulk methods (edgeR and DESeq2) on the eight-donor Kang et al. (2018) human PBMC dataset (GEO GSE96583, 24,673 QC-filtered singlets across four cell types). Across all 35 balanced 4-versus-4 unstimulated donor splits, cell-level tests called false positives at FDR < 0.05 in every split and cell type (median 283 genes in CD14+ monocytes for Wilcoxon), whereas pseudobulk methods had a median of 0. Under IFN-beta stimulation, every method recovered all 12 canonical interferon-stimulated genes, with paired donor designs calling more genes than unpaired designs. Cell-level false positives scaled from a median of 1 gene at 25 cells per donor to 283 with all cells, while pseudobulk stayed low (with the 25-cell edgeR exception of median 3 documented in the README).
+
 ### [SANJIVANI evidence graph](https://github.com/Ishitta-Sarkar/sanjivani-evidence-graph)
 
 Evidence-tagged network of diseases, genes, proteins, pathways and drugs, with entity search, multi-hop path exploration, heuristic confidence scoring, evidence filters and report export. Python, NetworkX, PyVis and Streamlit. The public release is a research prototype on a demonstration-scale dataset. [Live demo](https://sanjivani-evidence-graph.streamlit.app/).
