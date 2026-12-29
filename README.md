@@ -16,6 +16,10 @@ I work on computational methods in disease biology and molecular modelling, with
 
 ## Selected work
 
+### [Cross-platform scRNA-seq batch integration benchmark](https://github.com/Ishitta-Sarkar/scrna-batch-integration-benchmark)
+
+Comparison of five ways of integrating single-cell RNA-seq data from different sequencing platforms (PCA, linear regression, ComBat, an MNN-style correction and Harmony) on the human pancreas benchmark from Luecken et al. 2022 (16,382 cells, 9 batches, 6 platforms). Harmony scored best on scIB-inspired integration metrics (0.716 versus 0.521 for uncorrected PCA), but this did not carry over to downstream tasks. When each platform was held out in turn, logistic regression on uncorrected genes reached a mean macro-F1 of 0.938 and kNN on Harmony 0.860, although no paired difference across the six folds was statistically significant. In eight experiments where one cell type was missing from the reference, Harmony mixed those unseen cells into reference populations more than ComBat did relative to a matched control (ratio 0.318 versus 0.161). Logistic regression on uncorrected genes detected unseen cells best (AUROC 0.972).
+
 ### [Single-cell RNA-seq pseudobulk DE benchmark](https://github.com/Ishitta-Sarkar/scrna-pseudobulk-de-benchmark)
 
 Reproducible benchmark comparing cell-level differential expression tests against donor-level pseudobulk methods (edgeR and DESeq2) on the eight-donor Kang et al. (2018) human PBMC dataset (GEO GSE96583, 24,673 QC-filtered singlets across four cell types). Across all 35 balanced 4-versus-4 unstimulated donor splits, cell-level tests called false positives at FDR < 0.05 in every split and cell type (median 283 genes in CD14+ monocytes for Wilcoxon), whereas pseudobulk methods had a median of 0. Under IFN-beta stimulation, every method recovered all 12 canonical interferon-stimulated genes, with paired donor designs calling more genes than unpaired designs. Cell-level false positives scaled from a median of 1 gene at 25 cells per donor to 283 with all cells, while pseudobulk stayed low (with the 25-cell edgeR exception of median 3 documented in the README).
@@ -73,7 +77,7 @@ Each repository states its question, data sources and limitations, and includes 
 
 ## Record
 
-- Two first-author manuscripts under peer review
+- Seven first-author manuscripts submitted to journals
 - Indian patent application filed (2026)
 - ANVESHAN 2026: winner, interdisciplinary domain (first round); proceeding to zone level. Project on insulin integrity monitoring; mentor Dr. Vandana Guleria
 - Presented at SCOPEX Rising Star
